@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+:root {
+  --background: #eeeeee;
+}
+
+html{
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
+.slideInL {
+  animation: slideInLeft 500ms  normal ;
+}
+.slideInR{
+  animation: slideInRight 500ms  normal;
+}
+@keyframes slideInLeft {
+  from {
+    translate: -150vw 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    translate: 150vw 0;
+  }
+  to {
+    translate: 0 0;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_teacher_teacher_data",
+  "info": {
+    "displayName": "teacherData"
+  },
+  "options": {},
+  "attributes": {
+    "specialty": {
+      "type": "customField",
+      "customField": "plugin::multi-select.multi-select",
+      "default": "[]",
+      "options": [
+        "Pilates",
+        "Barre",
+        "Body Building"
+      ],
+      "required": true,
+      "min": 1
+    },
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  },
+  "config": {}
+}

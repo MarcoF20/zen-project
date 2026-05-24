@@ -1,0 +1,21 @@
+{
+  "kind": "singleType",
+  "collectionName": "teachers",
+  "info": {
+    "singularName": "teacher",
+    "pluralName": "teachers",
+    "displayName": "Teacher"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "section": {
+      "type": "dynamiczone",
+      "components": [
+        "teacher.teacher-data"
+      ]
+    }
+  }
+}

@@ -1,9 +1,55 @@
-"use client";
-
 import Image from "next/image"
 import { teachers, initials } from "../lib/placeholder-data";
+import {fetchData} from '@/app/ui/lib/utils'
 
-export default function Teachers() {
+export default async function Teachers() {
+  const API_URL = "http://localhost:1337";
+
+  async function getTeachers() {
+  const res = await fetch(
+    `${API_URL}/api/teacher?populate[section][on][teacher.teacher-data][populate][photo]=true`
+  );
+
+  if (!res.ok) {
+    throw new Error("Error fetching teachers");
+  }
+
+  const json = await res.json();
+
+  return json.data.section.map((teacher) => ({
+    id: teacher.id,
+    name: teacher.name,
+    role: teacher.role,
+    specialty: teacher.specialty,
+    photo: buildImageUrl(teacher.photo)
+  }));
+}
+
+function buildImageUrl(photo) {
+  if (!photo) return null;
+
+  // prioridad: medium → small → original
+  const formats = photo.formats;
+
+  const url =
+    formats?.medium?.url ||
+    formats?.small?.url ||
+    photo.url;
+
+  return url ? `http://localhost:1337${url}` : null;
+}
+  // const BASE_URL = 'http://localhost:1337'
+  // const TEACHER_ENDPOINT = '/api/teacher?populate[photo]=true'
+  // const { data } = await fetchData(BASE_URL + TEACHER_ENDPOINT)
+  // const teacher = {
+  //   id: data.id,
+  //   name: data.name,
+  //   role: data.role,
+  //   specialty: data.specialty,
+  //   photo: BASE_URL + data.photo.url
+  // }
+  // console.log(teacher)
+  const teachers = await getTeachers()
   return (
     <section id="maestros" className="py-16 px-6 md:px-16 border-b border-stone-100">
       <div className="max-w-6xl mx-auto">

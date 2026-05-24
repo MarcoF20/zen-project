@@ -1,8 +1,7 @@
 import Hero from "./ui/components/Hero";
 import Services from "./ui/components/Services";
 import Teachers from "./ui/components/Teachers";
-
-export default function Home() {
+export default async function Home() {
   return (
     <div>
       <main>
